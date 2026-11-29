@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import GigList from '../components/GigList.astro';
+import { site } from '../data/site';
+import portrait from '../assets/darkbassben.jpg';
+---
+
+<Base>
+  <div class="wrap home">
+    <h1 class="name">{site.name}</h1>
+    <p class="role">Upright and electric bass in San Diego.</p>
+
+    <Image
+      class="photo"
+      src={portrait}
+      alt="Ben Wanicur playing upright bass on a dark stage"
+      widths={[320, 426]}
+      sizes="(min-width: 52rem) 26rem, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+
+    <div class="strings" aria-hidden="true"></div>
+
+    <div class="content">
+      <GigList />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .home {
+    display: grid;
+    grid-template-columns: minmax(0, 26rem) 2.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'photo strings name'
+      'photo strings role'
+      'photo strings content';
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding-top: 1rem;
+  }
+
+  .name {
+    grid-area: name;
+    font-size: clamp(3.5rem, 10vw, 8.5rem);
+    font-weight: 800;
+    font-stretch: 62%;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    margin-left: -0.04em;
+  }
+
+  .role {
+    grid-area: role;
+    font-size: var(--step-1);
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+
+  .photo {
+    grid-area: photo;
+    width: 100%;
+    height: auto;
+    align-self: start;
+    filter: grayscale(1);
+  }
+
+  /* Four strings, echoing the bass the photo is cut from. */
+  .strings {
+    grid-area: strings;
+    background: repeating-linear-gradient(
+      to right,
+      var(--ink) 0 1px,
+      transparent 1px calc((100% - 1px) / 3)
+    );
+    opacity: 0.55;
+  }
+
+  .content {
+    grid-area: content;
+    display: grid;
+    gap: 3.5rem;
+    align-content: start;
+    max-width: var(--measure);
+    margin-top: 3.5rem;
+  }
+
+
+  @media (max-width: 52rem) {
+    .home {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'name'
+        'role'
+        'photo'
+        'content';
+      grid-template-rows: auto;
+    }
+
+    .strings {
+      display: none;
+    }
+
+    .photo {
+      margin-top: 2rem;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 50% 20%;
+    }
+
+    .content {
+      margin-top: 2.5rem;
+    }
+  }
+</style>

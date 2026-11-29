@@ -1,0 +1,175 @@
+---
+import GigItem from './GigItem.astro';
+import { GigCalendarClient, type GigsPage } from '../lib/gig-calendar';
+import { toGigView } from '../lib/gig-view';
+import { site } from '../data/site';
+
+let firstPage: GigsPage | null = null;
+try {
+  firstPage = await new GigCalendarClient(site.gigsUrl).getPage(1);
+} catch (error) {
+  console.warn('[gigs] Building without gigs:', error);
+}
+
+const gigs = firstPage?.gigs ?? [];
+const nextPage = firstPage?.pagination.nextPage ?? null;
+---
+
+<section class="gigs" aria-labelledby="gigs-title">
+  <h2 id="gigs-title" class="section-title">Upcoming gigs</h2>
+  {
+    gigs.length === 0 ? (
+      <p class="empty">No dates posted right now. Check back soon.</p>
+    ) : (
+      <gig-list data-url={site.gigsUrl} data-next-page={nextPage ?? undefined}>
+        <ol>
+          {gigs.map((gig) => (
+            <GigItem view={toGigView(gig)} />
+          ))}
+        </ol>
+        <template>
+          <GigItem />
+        </template>
+        {nextPage && (
+          <div class="more">
+            <button type="button">Show more gigs</button>
+            <p class="status" role="status" />
+          </div>
+        )}
+      </gig-list>
+    )
+  }
+</section>
+
+<script>
+  import { GigCalendarClient } from '../lib/gig-calendar';
+  import { toGigView, type GigView } from '../lib/gig-view';
+
+  class GigListElement extends HTMLElement {
+    #client: GigCalendarClient | undefined;
+    #nextPage = 0;
+    #listeners: AbortController | undefined;
+
+    connectedCallback() {
+      const { url, nextPage } = this.dataset;
+      const button = this.querySelector<HTMLButtonElement>('.more button');
+      if (!url || !nextPage || !button) return;
+
+      this.#client ??= new GigCalendarClient(url);
+      this.#nextPage ||= Number(nextPage);
+      this.#listeners = new AbortController();
+      button.addEventListener('click', () => this.#loadMore(button), {
+        signal: this.#listeners.signal,
+      });
+    }
+
+    disconnectedCallback() {
+      this.#listeners?.abort();
+    }
+
+    async #loadMore(button: HTMLButtonElement) {
+      if (!this.#client) return;
+      const status = this.querySelector<HTMLElement>('.status');
+      button.disabled = true;
+      this.setAttribute('aria-busy', 'true');
+      if (status) status.textContent = '';
+
+      try {
+        const { gigs, pagination } = await this.#client.getPage(this.#nextPage);
+        const list = this.querySelector('ol');
+        list?.append(...gigs.map((gig) => this.#render(toGigView(gig))));
+        if (status) status.textContent = `Showing ${list?.children.length ?? 0} of ${pagination.total} gigs.`;
+
+        if (pagination.nextPage) {
+          this.#nextPage = pagination.nextPage;
+          button.disabled = false;
+        } else {
+          button.remove();
+        }
+      } catch (error) {
+        console.error('[gigs]', error);
+        if (status) status.textContent = "Couldn't load more gigs. Try again.";
+        button.disabled = false;
+      } finally {
+        this.removeAttribute('aria-busy');
+      }
+    }
+
+    #render(view: GigView): DocumentFragment {
+      const template = this.querySelector('template');
+      if (!template) throw new Error('gig-list is missing its <template>');
+      const fragment = template.content.cloneNode(true) as DocumentFragment;
+
+      const field = (name: string) => fragment.querySelector<HTMLElement>(`[data-field="${name}"]`);
+      const fill = (name: keyof GigView) => {
+        const el = field(name);
+        if (!el) return;
+        el.textContent = view[name];
+        el.hidden = !view[name];
+      };
+
+      (['date', 'time', 'title', 'band', 'description', 'location'] as const).forEach(fill);
+      field('date')?.setAttribute('datetime', view.datetime);
+
+      const link = field('location');
+      if (link instanceof HTMLAnchorElement) {
+        if (view.mapUrl) link.href = view.mapUrl;
+        else link.removeAttribute('href');
+        link.parentElement!.hidden = !view.location;
+      }
+
+      return fragment;
+    }
+  }
+
+  customElements.define('gig-list', GigListElement);
+</script>
+
+<style>
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .empty {
+    color: var(--muted);
+    padding-block: 0.9rem;
+    border-block: 1px solid var(--rule);
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .more button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+
+  .more button:hover {
+    color: var(--brass);
+    border-color: currentColor;
+  }
+
+  .more button:disabled {
+    opacity: 0.5;
+    cursor: progress;
+  }
+
+  .status {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+</style>

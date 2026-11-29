@@ -1,0 +1,31 @@
+---
+import EmailReveal from './EmailReveal.astro';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="wrap">
+  <div class="footer">
+    <EmailReveal />
+    <p class="copy">&copy; {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 2.5rem;
+    margin-top: 4rem;
+    border-top: 1px solid var(--rule);
+    font-size: var(--step--1);
+  }
+
+  .copy {
+    color: var(--muted);
+  }
+</style>

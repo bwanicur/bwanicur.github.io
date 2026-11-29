@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import graphic from '../assets/bass-graphic.png';
+---
+
+<Base title="About" description="How Ben Wanicur came to the bass, and where he has played.">
+  <article class="wrap about">
+    <h1>About</h1>
+    <p>
+      I started playing the bass when I was 18 years old. I wanted to play drums in the high school
+      jazz band, but there were too many drummers and zero bassists. I took home the school electric
+      bass for the summer and I have not looked back since.
+    </p>
+    <p>
+      I have worked professionally in Washington D.C., San Francisco, San Diego, and many other
+      places in between. These days you can most often catch me at local venues in sunny San Diego.
+    </p>
+    <Image class="graphic" src={graphic} alt="" widths={[209, 418]} sizes="12rem" />
+  </article>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    padding-top: 2rem;
+  }
+
+  .about > * {
+    max-width: var(--measure);
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    font-weight: 800;
+    font-stretch: 62%;
+    line-height: 0.9;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: var(--step-1);
+    line-height: 1.6;
+  }
+
+  .graphic {
+    width: 12rem;
+    height: auto;
+    margin-top: 2rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .graphic {
+      filter: invert(1);
+      mix-blend-mode: screen;
+    }
+  }
+</style>

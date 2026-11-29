@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found">
+  <div class="wrap missing">
+    <h1>Page not found</h1>
+    <p>This page doesn't exist. The blog has been retired, so older post links end up here.</p>
+    <p><a href="/">Go to the home page</a></p>
+  </div>
+</Base>
+
+<style>
+  .missing {
+    display: grid;
+    gap: 1rem;
+    padding-top: 2rem;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    font-weight: 800;
+    font-stretch: 62%;
+    line-height: 0.9;
+  }
+</style>

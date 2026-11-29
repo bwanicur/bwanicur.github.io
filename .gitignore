@@ -1,5 +1,16 @@
-_site
-.sass-cache
-.jekyll-metadata
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment
+.env
+.env.*
+
 .DS_Store
 gigs.yml

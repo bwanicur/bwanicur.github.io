@@ -1,0 +1,51 @@
+---
+// The address is split so it never appears whole in the HTML, keeping it away from scrapers.
+const user = 'bwanicur';
+const domain = 'gmail.com';
+---
+
+<email-reveal data-user={user} data-domain={domain}>
+  <button type="button">Contact</button>
+</email-reveal>
+
+<script>
+  class EmailReveal extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      button?.addEventListener('click', () => this.reveal(), { once: true });
+    }
+
+    reveal() {
+      const { user, domain } = this.dataset;
+      if (!user || !domain) return;
+
+      const address = `${user}@${domain}`;
+      const link = document.createElement('a');
+      link.href = `mailto:${address}`;
+      link.textContent = address;
+      this.replaceChildren(link);
+      link.focus();
+    }
+  }
+
+  customElements.define('email-reveal', EmailReveal);
+</script>
+
+<style>
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.2em;
+  }
+
+  button:hover {
+    color: var(--brass);
+    text-decoration-color: currentColor;
+  }
+</style>
