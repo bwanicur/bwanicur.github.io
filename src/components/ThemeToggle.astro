@@ -1,0 +1,94 @@
+---
+// Flips between light and dark. Choosing the theme the system already uses clears the
+// saved choice, so the site goes back to following the system.
+---
+
+<theme-toggle>
+  <button type="button" aria-label="Switch theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
+    </svg>
+  </button>
+</theme-toggle>
+
+<script>
+  const STORAGE_KEY = 'theme';
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+
+  class ThemeToggle extends HTMLElement {
+    #connection: AbortController | undefined;
+
+    get #button() {
+      return this.querySelector('button')!;
+    }
+
+    connectedCallback() {
+      this.#connection = new AbortController();
+      const { signal } = this.#connection;
+      this.#button.addEventListener('click', () => this.#toggle(), { signal });
+      systemDark.addEventListener('change', () => this.#label(), { signal });
+      this.#label();
+    }
+
+    disconnectedCallback() {
+      this.#connection?.abort();
+    }
+
+    #current(): 'light' | 'dark' {
+      const chosen = document.documentElement.dataset.theme;
+      if (chosen === 'light' || chosen === 'dark') return chosen;
+      return systemDark.matches ? 'dark' : 'light';
+    }
+
+    #toggle() {
+      const next = this.#current() === 'dark' ? 'light' : 'dark';
+      const system = systemDark.matches ? 'dark' : 'light';
+      const root = document.documentElement;
+
+      try {
+        if (next === system) localStorage.removeItem(STORAGE_KEY);
+        else localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Storage can be unavailable (private mode); the switch still works for this page.
+      }
+
+      if (next === system) delete root.dataset.theme;
+      else root.dataset.theme = next;
+      this.#label();
+    }
+
+    #label() {
+      const next = this.#current() === 'dark' ? 'light' : 'dark';
+      this.#button.setAttribute('aria-label', `Switch to ${next} theme`);
+      this.#button.title = `Switch to ${next} theme`;
+    }
+  }
+
+  customElements.define('theme-toggle', ThemeToggle);
+</script>
+
+<style>
+  theme-toggle {
+    display: flex;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    padding: 0.25rem;
+    margin: -0.25rem;
+    cursor: pointer;
+  }
+
+  button:hover {
+    color: var(--brass);
+  }
+
+  svg {
+    display: block;
+  }
+</style>

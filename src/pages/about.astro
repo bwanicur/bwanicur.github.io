@@ -51,8 +51,13 @@ import graphic from '../assets/bass-graphic.png';
     margin-top: 2rem;
   }
 
+  :global(:root[data-theme='dark']) .graphic {
+    filter: invert(1);
+    mix-blend-mode: screen;
+  }
+
   @media (prefers-color-scheme: dark) {
-    .graphic {
+    :global(:root:not([data-theme='light'])) .graphic {
       filter: invert(1);
       mix-blend-mode: screen;
     }

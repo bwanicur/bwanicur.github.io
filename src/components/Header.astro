@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -36,6 +37,7 @@ const links = [
         ))
       }
     </ul>
+    <ThemeToggle />
   </nav>
 </header>
 
@@ -53,6 +55,12 @@ const links = [
     font-size: var(--step-1);
     text-decoration: none;
     letter-spacing: -0.01em;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
   }
 
   ul {

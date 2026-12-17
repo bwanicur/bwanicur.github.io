@@ -1,11 +1,12 @@
 @import '@fontsource-variable/archivo/wdth.css';
 
 :root {
-  --fog: #e8eceb;
-  --ink: #15232a;
-  --muted: #56656b;
-  --rule: #c4cdcc;
-  --brass: #775917;
+  /* light-dark() picks by color-scheme: the system's, unless [data-theme] overrides it. */
+  --fog: light-dark(#eff2f1, #0b1519);
+  --ink: light-dark(#0c181e, #eaf0ef);
+  --muted: light-dark(#47565c, #a9b6b9);
+  --rule: light-dark(#b3bfbe, #364950);
+  --brass: light-dark(#6a4e12, #e0bb6c);
 
   --font: 'Archivo Variable', system-ui, sans-serif;
   --step--1: 0.875rem;
@@ -19,14 +20,12 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fog: #0f1a1f;
-    --ink: #dbe3e2;
-    --muted: #93a2a6;
-    --rule: #2a3a40;
-    --brass: #d3ad5f;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,
