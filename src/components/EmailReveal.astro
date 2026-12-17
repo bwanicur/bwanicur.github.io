@@ -2,10 +2,16 @@
 // The address is split so it never appears whole in the HTML, keeping it away from scrapers.
 const user = 'bwanicur';
 const domain = 'gmail.com';
+
+interface Props {
+  label?: string;
+}
+
+const { label = 'Contact' } = Astro.props;
 ---
 
 <email-reveal data-user={user} data-domain={domain}>
-  <button type="button">Contact</button>
+  <button type="button">{label}</button>
 </email-reveal>
 
 <script>
