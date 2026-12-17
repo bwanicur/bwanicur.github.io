@@ -13,4 +13,5 @@ npm-debug.log*
 .env.*
 
 .DS_Store
-gigs.yml
+
+.claude/worktrees/
