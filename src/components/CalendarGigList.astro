@@ -1,0 +1,52 @@
+---
+import GigItem from './GigItem.astro';
+import gigs from '../data/gigs.json';
+import { isUpcoming, toCalendarGigView } from '../lib/calendar-gig-view';
+import type { CalendarGig } from '../lib/gig-sync';
+
+const upcoming = (gigs as CalendarGig[]).filter((gig) => isUpcoming(gig.startsAt));
+---
+
+<section class="gigs" aria-labelledby="gigs-title">
+  <h2 id="gigs-title" class="section-title">Upcoming gigs</h2>
+  <calendar-gig-list>
+    <ol hidden={upcoming.length === 0}>
+      {upcoming.map((gig) => <GigItem view={toCalendarGigView(gig)} />)}
+    </ol>
+    <p class="empty" hidden={upcoming.length > 0}>No dates posted right now. Check back soon.</p>
+  </calendar-gig-list>
+</section>
+
+<script>
+  import { isUpcoming } from '../lib/calendar-gig-view';
+
+  // The page is built once per sync, so drop gigs that have passed since then.
+  class CalendarGigListElement extends HTMLElement {
+    connectedCallback() {
+      for (const time of this.querySelectorAll('time')) {
+        if (!isUpcoming(time.dateTime)) time.closest('li')?.remove();
+      }
+
+      const isEmpty = this.querySelector('li') === null;
+      this.querySelector('ol')!.hidden = isEmpty;
+      this.querySelector<HTMLElement>('.empty')!.hidden = !isEmpty;
+    }
+  }
+
+  customElements.define('calendar-gig-list', CalendarGigListElement);
+</script>
+
+<style>
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .empty {
+    color: var(--muted);
+    padding-block: 0.9rem;
+    border-block: 1px solid var(--rule);
+  }
+</style>

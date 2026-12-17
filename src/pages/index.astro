@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import CalendarGigList from '../components/CalendarGigList.astro';
 import GigList from '../components/GigList.astro';
 import { site } from '../data/site';
 import portrait from '../assets/darkbassben.jpg';
@@ -24,7 +25,7 @@ import portrait from '../assets/darkbassben.jpg';
     <div class="strings" aria-hidden="true"></div>
 
     <div class="content">
-      <GigList />
+      {site.gigsSource === 'calendar' ? <CalendarGigList /> : <GigList />}
     </div>
   </div>
 </Base>

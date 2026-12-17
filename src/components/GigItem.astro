@@ -1,18 +1,31 @@
 ---
-// Empty markup for one gig. <gig-list> clones it and fills each [data-field].
+import type { GigView } from '../lib/gig-view';
+
+// One gig. Without a view the markup is empty, for <gig-list> to clone and fill each [data-field].
+interface Props {
+  view?: GigView;
+}
+
+const { view } = Astro.props;
 ---
 
 <li class="gig">
   <p class="when">
-    <time data-field="date"></time>
-    <span data-field="time"></span>
+    <time data-field="date" datetime={view?.datetime}>{view?.date}</time>
+    <span data-field="time">{view?.time}</span>
   </p>
   <div class="what">
-    <h3 data-field="title"></h3>
-    <p class="band" data-field="band"></p>
-    <p class="desc" data-field="description"></p>
-    <p class="where">
-      <a data-field="location" rel="noopener" target="_blank"></a>
+    <h3 data-field="title">{view?.title}</h3>
+    <p class="band" data-field="band" hidden={view && !view.band}>{view?.band}</p>
+    <p class="desc" data-field="description" hidden={view && !view.description}>{view?.description}</p>
+    <p class="where" hidden={view && !view.location}>
+      {
+        view && !view.mapUrl ? (
+          view.location
+        ) : (
+          <a data-field="location" href={view?.mapUrl} rel="noopener" target="_blank">{view?.location}</a>
+        )
+      }
     </p>
   </div>
 </li>

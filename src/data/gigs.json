@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1AD5314A-2688-4544-905D-DA7F5BDBE782",
+    "band": "Mikan Zlatkovich",
+    "startsAt": "2027-01-02T19:00:00-08:00",
+    "endsAt": "2027-01-02T22:00:00-08:00",
+    "venue": "Il Sogno Italiano",
+    "address": "314 Fifth Ave, San Diego, CA 92101",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Il%20Sogno%20Italiano%2C%20314%20Fifth%20Ave%2C%20San%20Diego%2C%20CA%2092101"
+  },
+  {
+    "id": "00B403E0-76CF-4D10-844E-F60DC2482C74",
+    "band": "Mikan Zlatkovich",
+    "startsAt": "2027-01-13T19:00:00-08:00",
+    "endsAt": "2027-01-13T22:00:00-08:00",
+    "venue": "Manhattans of La Jolla",
+    "address": "7766 Fay Ave, La Jolla, CA 92037",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Manhattans%20of%20La%20Jolla%2C%207766%20Fay%20Ave%2C%20La%20Jolla%2C%20CA%2092037"
+  },
+  {
+    "id": "87D6EFB8-44AA-4A0F-A6C9-D1DAEA20B9DF",
+    "band": "Mikan Zlatkovich",
+    "startsAt": "2027-01-29T18:30:00-08:00",
+    "endsAt": "2027-01-29T21:00:00-08:00",
+    "venue": "Westgate Hotel",
+    "address": "1055 2nd Ave, San Diego, CA 92101",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Westgate%20Hotel%2C%201055%202nd%20Ave%2C%20San%20Diego%2C%20CA%2092101"
+  },
+  {
+    "id": "4A8A9009-DCC2-491D-8024-1C3A507EC610",
+    "band": "Mikan Zlatkovich",
+    "startsAt": "2027-02-08T18:30:00-08:00",
+    "endsAt": "2027-02-08T21:30:00-08:00",
+    "venue": "Eddie V's (Downtown)",
+    "address": "789 W Harbor Dr, San Diego, CA 92101",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Eddie%20V's%20(Downtown)%2C%20789%20W%20Harbor%20Dr%2C%20San%20Diego%2C%20CA%2092101"
+  },
+  {
+    "id": "94538553-BE36-4234-8AD8-53B61917F751",
+    "band": "Mikan Zlatkovich",
+    "startsAt": "2027-02-17T19:00:00-08:00",
+    "endsAt": "2027-02-17T22:00:00-08:00",
+    "venue": "Manhattans of La Jolla",
+    "address": "7766 Fay Ave, La Jolla, CA 92037",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Manhattans%20of%20La%20Jolla%2C%207766%20Fay%20Ave%2C%20La%20Jolla%2C%20CA%2092037"
+  },
+  {
+    "id": "FCD28307-9CA2-4D1A-A9D6-736C01FACC7E",
+    "band": "Mikan Zlatkovich",
+    "startsAt": "2027-02-19T18:30:00-08:00",
+    "endsAt": "2027-02-19T21:00:00-08:00",
+    "venue": "Westgate Hotel",
+    "address": "1055 2nd Ave, San Diego, CA 92101",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Westgate%20Hotel%2C%201055%202nd%20Ave%2C%20San%20Diego%2C%20CA%2092101"
+  }
+]
